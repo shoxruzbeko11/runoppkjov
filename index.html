@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="PITCHLINE FC — futbol uchun butsalar, formalar, to'plar va professional anjomlar. O'zbekiston bo'ylab yetkazib berish.">
+  <title>PITCHLINE FC — Futbol do'koni</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --paper: #fff;
+      --canvas: #f8fafc;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --red: #ef4444;
+      --radius: 16px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .12);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .container { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { background: var(--ink); color: #dbeafe; font-size: 12px; }
+    .topbar-inner { min-height: 36px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .topbar-links { display: flex; gap: 20px; }
+    .topbar a:hover { color: #fff; }
+    .navbar { background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); }
+    .nav-main { min-height: 76px; display: flex; align-items: center; gap: 26px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 19px; font-weight: 900; letter-spacing: -.8px; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: white; background: var(--green); font-size: 20px; }
+    .brand em { color: var(--green); font-style: normal; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex: 1; }
+    .nav-link { border: 0; background: transparent; color: #475569; padding: 10px 11px; border-radius: 9px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .nav-link:hover, .nav-link.active { background: #f0fdf4; color: var(--green-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button { min-width: 42px; height: 42px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--ink); font-weight: 800; }
+    .icon-button:hover { border-color: #94a3b8; }
+    .cart-count { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; background: var(--green); border-radius: 20px; color: white; font-size: 11px; }
+    .mobile-menu { display: none; }
+    .hero { padding: 36px 0 24px; }
+    .hero-panel { position: relative; overflow: hidden; min-height: 350px; border-radius: 24px; background: linear-gradient(115deg, #0f172a 0%, #142e32 54%, #166534 100%); color: white; display: flex; align-items: center; padding: clamp(30px, 6vw, 72px); }
+    .hero-panel:after { content: "⚽"; position: absolute; right: 7%; top: 50%; transform: translateY(-50%) rotate(-18deg); font-size: clamp(140px, 24vw, 290px); opacity: .14; filter: grayscale(1); }
+    .hero-copy { position: relative; z-index: 1; max-width: 590px; }
+    .eyebrow { color: #86efac; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 900; }
+    h1 { font-size: clamp(38px, 6vw, 66px); line-height: .98; letter-spacing: -3px; margin: 16px 0; }
+    .hero-copy p { color: #cbd5e1; line-height: 1.65; max-width: 490px; margin: 0 0 24px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 10px; padding: 12px 17px; color: white; background: var(--green); font-size: 13px; font-weight: 800; transition: transform .18s, background .18s; }
+    .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .button-dark { background: var(--ink); }
+    .button-dark:hover { background: #334155; }
+    .button-outline { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .button-outline:hover { background: #f8fafc; }
+    .button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 12px 0 38px; }
+    .benefit { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 16px; display: flex; gap: 12px; align-items: center; }
+    .benefit-icon { font-size: 22px; }
+    .benefit strong { display: block; font-size: 13px; }
+    .benefit span:last-child { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .catalog { padding: 18px 0 72px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font-size: clamp(26px, 4vw, 34px); letter-spacing: -1.4px; }
+    .section-heading p { color: var(--muted); margin: 6px 0 0; font-size: 13px; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .search-wrap { position: relative; flex: 1 1 240px; }
+    .search-wrap span { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+    .search-wrap input, .filters select { height: 44px; border: 1px solid var(--line); border-radius: 10px; background: white; padding: 0 13px; outline: none; color: var(--ink); }
+    .search-wrap input { width: 100%; padding-left: 39px; }
+    .search-wrap input:focus, .filters select:focus, .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(22,163,74,.12); }
+    .filters select { min-width: 170px; }
+    .sale-filter { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: #475569; font-size: 13px; font-weight: 700; }
+    .sale-filter input { accent-color: var(--green); }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .product-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: white; transition: transform .22s, box-shadow .22s, border-color .22s; }
+    .product-card:hover { transform: translateY(-5px); border-color: #cbd5e1; box-shadow: 0 15px 35px rgba(15,23,42,.09); }
+    .product-art { position: relative; height: 200px; display: grid; place-items: center; overflow: hidden; background: var(--art-bg, #f1f5f9); }
+    .product-art:before, .product-art:after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.38); }
+    .product-art:before { width: 180px; height: 180px; right: -40px; top: -55px; }
+    .product-art:after { width: 100px; height: 100px; left: -32px; bottom: -34px; }
+    .product-emoji { position: relative; z-index: 1; font-size: 84px; line-height: 1; filter: drop-shadow(0 10px 8px rgba(15,23,42,.16)); transition: transform .25s; }
+    .product-card:hover .product-emoji { transform: scale(1.08) rotate(-4deg); }
+    .badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: white; color: var(--ink); border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 900; }
+    .badge.sale { background: #fee2e2; color: #b91c1c; }
+    .rating { position: absolute; right: 12px; top: 12px; z-index: 2; border-radius: 6px; padding: 5px 7px; background: rgba(255,255,255,.9); font-size: 11px; font-weight: 800; }
+    .product-info { padding: 14px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .product-brand { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 900; }
+    .product-name { min-height: 40px; margin: 6px 0 10px; font-size: 14px; font-weight: 800; line-height: 1.4; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 7px; margin: 10px 0; }
+    .price { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 900; white-space: nowrap; }
+    .old-price { color: #94a3b8; font-size: 11px; text-decoration: line-through; white-space: nowrap; }
+    .size-select { height: 38px; width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: white; color: #334155; font-size: 12px; outline: none; }
+    .product-add { width: 100%; margin-top: 9px; padding: 10px; }
+    .stock-note { margin-top: 8px; color: var(--muted); font-size: 10px; }
+    .empty-results { grid-column: 1 / -1; padding: 44px 20px; text-align: center; background: white; border: 1px dashed #cbd5e1; border-radius: var(--radius); color: var(--muted); }
+    .footer { background: var(--ink); color: #cbd5e1; padding: 50px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.3fr; gap: 30px; }
+    .footer .brand { color: white; }
+    .footer h3 { margin: 0 0 14px; color: white; font-size: 13px; }
+    .footer p, .footer a, .footer li { color: #94a3b8; font-size: 12px; line-height: 1.8; }
+    .footer a:hover { color: white; }
+    .footer ul { list-style: none; padding: 0; margin: 0; }
+    .footer-about p { max-width: 280px; }
+    .footer-form { display: flex; gap: 6px; margin-top: 10px; }
+    .footer-form input { width: 100%; min-width: 0; height: 39px; padding: 0 10px; border: 1px solid #334155; border-radius: 8px; background: #1e293b; color: white; outline: none; }
+    .footer-form button { border: 0; border-radius: 8px; padding: 0 12px; background: var(--green); color: white; font-weight: 800; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 14px; margin-top: 38px; padding-top: 18px; border-top: 1px solid #263244; font-size: 11px; color: #64748b; }
+    .overlay { position: fixed; inset: 0; z-index: 40; background: rgba(2,6,23,.5); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .cart-drawer { position: fixed; z-index: 41; inset: 0 0 0 auto; display: flex; flex-direction: column; width: min(440px, 100%); background: white; box-shadow: var(--shadow); transform: translateX(100%); transition: transform .28s ease; }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { margin: 0; font-size: 19px; }
+    .close-button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 9px; background: white; font-size: 20px; }
+    .cart-items { flex: 1; overflow: auto; padding: 14px 20px; }
+    .cart-row { display: grid; grid-template-columns: 58px 1fr auto; gap: 11px; padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+    .cart-thumb { display: grid; place-items: center; border-radius: 10px; background: #f1f5f9; font-size: 29px; }
+    .cart-product-name { margin: 2px 0 4px; font-size: 12px; font-weight: 800; }
+    .cart-meta { color: var(--muted); font-size: 11px; }
+    .cart-line-price { font-size: 12px; font-weight: 900; white-space: nowrap; }
+    .quantity { display: inline-flex; align-items: center; margin-top: 9px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .quantity button { width: 27px; height: 25px; border: 0; background: white; color: var(--ink); }
+    .quantity span { min-width: 25px; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .remove-button { display: block; border: 0; background: transparent; color: #dc2626; font-size: 10px; padding: 6px 0; }
+    .cart-empty { padding: 50px 10px; text-align: center; color: var(--muted); }
+    .cart-empty strong { display: block; color: var(--ink); margin: 9px; }
+    .drawer-bottom { padding: 18px 20px 20px; border-top: 1px solid var(--line); background: white; }
+    .summary-line { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0; color: #475569; font-size: 12px; }
+    .summary-line.total { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--ink); font-size: 16px; font-weight: 900; }
+    .drawer-bottom .button { width: 100%; margin-top: 12px; }
+    .shipping-hint { padding: 9px 10px; margin-bottom: 12px; border-radius: 8px; background: #f0fdf4; color: #166534; font-size: 11px; }
+    .modal-wrap { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px; background: rgba(2,6,23,.58); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .modal-wrap.open { opacity: 1; visibility: visible; }
+    .modal { width: min(520px, 100%); max-height: min(90vh, 760px); overflow: auto; border-radius: 18px; background: white; box-shadow: var(--shadow); }
+    .modal-content { padding: 22px; }
+    .modal-content h2 { margin: 0 0 6px; font-size: 21px; }
+    .modal-content > p { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #334155; font-size: 11px; font-weight: 800; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; outline: none; background: white; color: var(--ink); font-size: 13px; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .form-submit { width: 100%; }
+    .form-error { display: none; color: #b91c1c; margin: 0 0 10px; font-size: 12px; }
+    .form-error.show { display: block; }
+    .success-panel { padding: 26px 8px; text-align: center; }
+    .success-icon { font-size: 40px; }
+    .success-panel h2 { margin: 10px 0; }
+    .success-panel p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .toast-region { position: fixed; z-index: 80; top: 18px; right: 18px; display: grid; gap: 8px; }
+    .toast { max-width: min(360px, calc(100vw - 36px)); padding: 13px 16px; border-radius: 11px; background: var(--ink); color: white; box-shadow: var(--shadow); font-size: 13px; animation: toast-in .25s ease both; }
+    .toast.success { border-left: 4px solid var(--green); }
+    .toast.error { border-left: 4px solid var(--red); }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    :focus-visible { outline: 3px solid rgba(22,163,74,.45); outline-offset: 2px; }
+    @media (max-width: 1050px) {
+      .nav-main { gap: 14px; }
+      .nav-links { gap: 0; }
+      .nav-link { padding-inline: 8px; font-size: 12px; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .nav-main { flex-wrap: wrap; padding: 13px 0; min-height: unset; }
+      .brand { margin-right: auto; }
+      .mobile-menu { display: inline-flex; }
+      .nav-links { order: 3; display: none; flex: 0 0 100%; overflow-x: auto; padding-top: 7px; }
+      .nav-links.mobile-open { display: flex; }
+      .nav-actions { gap: 7px; }
+      .benefits { grid-template-columns: 1fr; gap: 8px; }
+      .benefit { padding: 12px 14px; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1200px); }
+      .topbar-inner { justify-content: center; min-height: 34px; }
+      .topbar-links { display: none; }
+      .nav-main { gap: 9px; }
+      .brand { font-size: 17px; }
+      .nav-actions .icon-button { min-width: 40px; padding: 0 9px; }
+      .cart-label { display: none; }
+      .hero { padding-top: 18px; }
+      .hero-panel { min-height: 340px; border-radius: 17px; padding: 28px 22px; }
+      .hero-panel:after { right: -24px; top: 68%; opacity: .12; }
+      h1 { letter-spacing: -2px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .filters { gap: 8px; }
+      .search-wrap { flex-basis: 100%; }
+      .filters select { flex: 1; min-width: 0; }
+      .sale-filter { flex: 1; justify-content: center; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product-art { height: 145px; }
+      .product-emoji { font-size: 65px; }
+      .product-info { padding: 10px; }
+      .product-name { font-size: 12px; min-height: 35px; }
+      .price { font-size: 13px; }
+      .old-price { font-size: 10px; }
+      .product-bottom { flex-wrap: wrap; gap: 3px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+      .footer-about { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .field.full { grid-column: auto; }
+    }
+    @media (max-width: 360px) {
+      .brand { font-size: 15px; gap: 7px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .product-art { height: 125px; }
+      .product-emoji { font-size: 55px; }
+      .product-add { font-size: 11px; padding: 9px 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>1 000 000 so'mdan boshlab — O'zbekiston bo'ylab bepul yetkazib berish</span>
+      <div class="topbar-links"><a href="tel:+998901234567">+998 90 123-45-67</a><a href="mailto:support@pitchline.uz">support@pitchline.uz</a></div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-main">
+      <a class="brand" href="#" aria-label="PITCHLINE FC bosh sahifa"><span class="brand-mark">⚽</span><span>PITCHLINE <em>FC</em></span></a>
+      <button class="icon-button mobile-menu" type="button" aria-label="Bo'limlarni ochish" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="categoryNav" aria-label="Mahsulot bo'limlari">
+        <button class="nav-link active" type="button" data-category="all">Barchasi</button>
+        <button class="nav-link" type="button" data-category="Butsalar">Butsalar</button>
+        <button class="nav-link" type="button" data-category="Formalar">Formalar</button>
+        <button class="nav-link" type="button" data-category="To'plar">To'plar</button>
+        <button class="nav-link" type="button" data-category="Darvozabon">Darvozabon</button>
+        <button class="nav-link" type="button" data-category="Aksessuarlar">Aksessuarlar</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="focusSearch" type="button" aria-label="Qidirish">⌕</button>
+        <button class="icon-button" id="openCart" type="button" aria-label="Savatni ochish"><span>▣</span><span class="cart-label">Savat</span><span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow">O'yin seniki. Maydon seniki.</div>
+          <h1>Maydonda<br>o'z izingni qoldir.</h1>
+          <p>Sevimli jamoang ranglari, professional butsalar va har bir mashg'ulot uchun kerakli anjomlar — barchasi bir joyda.</p>
+          <a class="button" href="#catalog">Kolleksiyani ko'rish <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container benefits" aria-label="Xarid afzalliklari">
+      <div class="benefit"><span class="benefit-icon">🚚</span><div><strong>Tez va ishonchli yetkazib berish</strong><span>O'zbekiston bo'ylab 1–3 ish kuni</span></div></div>
+      <div class="benefit"><span class="benefit-icon">↩️</span><div><strong>14 kun ichida qaytarish</strong><span>O'lcham to'g'ri kelmadimi? Muammo yo'q.</span></div></div>
+      <div class="benefit"><span class="benefit-icon">✓</span><div><strong>Faqat original mahsulotlar</strong><span>Har bir mahsulot sifat kafolati bilan</span></div></div>
+    </section>
+
+    <section class="container catalog" id="catalog">
+      <div class="section-heading">
+        <div><h2>Futbol uchun hammasi</h2><p>O'yiningga mos anjomni top va maydonga tayyorlan.</p></div>
+        <span id="resultCount" aria-live="polite"></span>
+      </div>
+      <div class="filters">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Mahsulot, brend yoki kategoriya..." aria-label="Mahsulotlarni qidirish"></label>
+        <select id="sortSelect" aria-label="Saralash">
+          <option value="popular">Mashhurlari</option>
+          <option value="price-asc">Arzonidan qimmatiga</option>
+          <option value="price-desc">Qimmatidan arzonga</option>
+        </select>
+        <label class="sale-filter"><input id="saleOnly" type="checkbox"> Faqat aksiyalar</label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#"><span class="brand-mark">⚽</span><span>PITCHLINE <em>FC</em></span></a>
+          <p>Futbolga mehr qo'yganlar uchun tanlangan sifatli anjomlar. Birinchi mashg'ulotdan katta o'yingacha — yoningdamiz.</p>
+          <p>📍 Toshkent sh., Chilonzor tumani, Bunyodkor ko'chasi, 12</p>
+          <p>🕘 Du–Sh: 09:00–20:00</p>
+        </div>
+        <div>
+          <h3>Mijozlarga yordam</h3>
+          <ul>
+            <li><a href="#delivery" data-info="Yetkazib berish: Toshkent bo'ylab 1–2 ish kuni, viloyatlarga 1–3 ish kuni. 1 000 000 so'mdan yuqori buyurtmalar bepul.">Yetkazib berish</a></li>
+            <li><a href="#returns" data-info="Xarid qilingan mahsulotni 14 kun ichida asl holati va yorliqlari saqlangan holda qaytarishingiz mumkin.">Qaytarish kafolati</a></li>
+            <li><a href="#sizes" data-info="Butsalarni odatda kundalik oyoq kiyimingizdan 0.5 o'lcham katta tanlash tavsiya etiladi. Formada o'lchamlar standart.">O'lchamlar jadvali</a></li>
+            <li><a href="#about" data-info="PITCHLINE FC — O'zbekistondagi futbol ishqibozlari uchun zamonaviy sport do'koni.">Biz haqimizda</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Biz bilan bog'laning</h3>
+          <ul>
+            <li><a href="tel:+998901234567">+998 90 123-45-67</a></li>
+            <li><a href="mailto:support@pitchline.uz">support@pitchline.uz</a></li>
+            <li><button class="button button-outline" id="openContact" type="button" style="margin-top:8px">Savol yo'llash</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Yangiliklarga obuna bo'ling</h3>
+          <p>Yangi kolleksiyalar va maxsus takliflardan birinchilardan bo'lib xabardor bo'ling.</p>
+          <form id="newsletterForm" class="footer-form">
+            <input id="newsletterEmail" type="email" placeholder="Email manzilingiz" aria-label="Email manzilingiz" required>
+            <button type="submit" aria-label="Obuna bo'lish">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> PITCHLINE FC. Barcha huquqlar himoyalangan.</span><span>Xavfsiz xarid · Original mahsulot · O'zbekiston</span></div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Xarid savati" aria-hidden="true">
+    <div class="drawer-head"><h2>Savatingiz <span id="drawerCount"></span></h2><button class="close-button" id="closeCart" type="button" aria-label="Savatni yopish">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-bottom" id="cartSummary"></div>
+  </aside>
+
+  <div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal">
+      <div class="drawer-head"><h2 id="checkoutTitle">Buyurtmani rasmiylashtirish</h2><button class="close-button" type="button" data-close-modal aria-label="Oynani yopish">×</button></div>
+      <div class="modal-content" id="checkoutContent">
+        <p>Ma'lumotlaringizni kiriting — buyurtmangizni tezda tayyorlaymiz.</p>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="field full"><label for="customerName">Ism-sharif</label><input id="customerName" name="name" autocomplete="name" required minlength="3" placeholder="Masalan, Ali Valiyev"></div>
+            <div class="field"><label for="customerPhone">Telefon raqam</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+998 90 123-45-67" pattern="^\+?998(?:\s|\(|\)|-)*\d{2}(?:\s|\(|\)|-)*\d{3}(?:\s|-)*\d{2}(?:\s|-)*\d{2}$"></div>
+            <div class="field"><label for="customerEmail">Email</label><input id="customerEmail" name="email" type="email" autocomplete="email" required placeholder="siz@example.com"></div>
+            <div class="field full"><label for="customerAddress">Yetkazib berish manzili</label><input id="customerAddress" name="address" autocomplete="street-address" required minlength="8" placeholder="Shahar, ko'cha, uy raqami"></div>
+            <div class="field full"><label for="deliveryMethod">Yetkazib berish usuli</label><select id="deliveryMethod" name="delivery" required><option value="courier">Kuryer orqali</option><option value="pickup">Do'kondan olib ketaman</option></select></div>
+          </div>
+          <p class="form-error" id="checkoutError" role="alert"></p>
+          <button class="button form-submit" type="submit">Buyurtmani tasdiqlash</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal">
+      <div class="drawer-head"><h2 id="contactTitle">Savolingiz bormi?</h2><button class="close-button" type="button" data-close-modal aria-label="Oynani yopish">×</button></div>
+      <div class="modal-content">
+        <p>Ma'lumotlaringizni qoldiring, jamoamiz siz bilan bog'lanadi.</p>
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="field"><label for="contactName">Ism</label><input id="contactName" name="name" required minlength="2" placeholder="Ismingiz"></div>
+            <div class="field"><label for="contactPhone">Telefon</label><input id="contactPhone" name="phone" type="tel" required placeholder="+998 90 123-45-67" pattern="^\+?998(?:\s|\(|\)|-)*\d{2}(?:\s|\(|\)|-)*\d{3}(?:\s|-)*\d{2}(?:\s|-)*\d{2}$"></div>
+            <div class="field full"><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" required placeholder="siz@example.com"></div>
+            <div class="field full"><label for="contactMessage">Xabar</label><textarea id="contactMessage" name="message" required minlength="5" placeholder="Savolingizni yozing..."></textarea></div>
+          </div>
+          <button class="button form-submit" type="submit">Xabarni yuborish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal-wrap" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal">
+      <div class="drawer-head"><h2 id="infoTitle">Ma'lumot</h2><button class="close-button" type="button" data-close-modal aria-label="Oynani yopish">×</button></div>
+      <div class="modal-content"><p id="infoText"></p><button class="button button-dark" type="button" data-close-modal>Yopish</button></div>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    "use strict";
+    const products = [
+      { id: 1, name: "Mercurial Vapor 16 Pro FG", category: "Butsalar", brand: "Nike", price: 1890000, oldPrice: 2190000, badge: "-14%", sizes: ["40", "41", "42", "43", "44"], rating: 4.9, stock: 8, image: "👟", tone: "#e0f2fe", popularity: 98 },
+      { id: 2, name: "Predator League Firm Ground", category: "Butsalar", brand: "Adidas", price: 1590000, badge: "HIT", sizes: ["39", "40", "41", "42", "43"], rating: 4.8, stock: 12, image: "👟", tone: "#fef3c7", popularity: 95 },
+      { id: 3, name: "Future 7 Match FG/AG", category: "Butsalar", brand: "Puma", price: 1450000, oldPrice: 1690000, badge: "-14%", sizes: ["40", "41", "42", "43"], rating: 4.7, stock: 6, image: "👟", tone: "#fce7f3", popularity: 88 },
+      { id: 4, name: "Morelia Neo IV Pro", category: "Butsalar", brand: "Mizuno", price: 2350000, badge: "PRO", sizes: ["40", "41", "42", "43", "44"], rating: 5.0, stock: 4, image: "👟", tone: "#dcfce7", popularity: 90 },
+      { id: 5, name: "O'zbekiston uy formasi 2025", category: "Formalar", brand: "Adidas", price: 790000, badge: "NEW", sizes: ["S", "M", "L", "XL"], rating: 4.9, stock: 18, image: "👕", tone: "#dbeafe", popularity: 99 },
+      { id: 6, name: "Real Madrid uy formasi 24/25", category: "Formalar", brand: "Adidas", price: 850000, oldPrice: 990000, badge: "-14%", sizes: ["S", "M", "L", "XL"], rating: 4.8, stock: 10, image: "👕", tone: "#f1f5f9", popularity: 97 },
+      { id: 7, name: "Manchester City away forma", category: "Formalar", brand: "Puma", price: 820000, badge: "NEW", sizes: ["S", "M", "L", "XL"], rating: 4.7, stock: 14, image: "👕", tone: "#ede9fe", popularity: 89 },
+      { id: 8, name: "Nike Dri-FIT Academy mashg'ulot", category: "Formalar", brand: "Nike", price: 520000, sizes: ["S", "M", "L", "XL"], rating: 4.6, stock: 20, image: "👕", tone: "#ffedd5", popularity: 86 },
+      { id: 9, name: "FIFA Quality Pro match to'pi", category: "To'plar", brand: "Adidas", price: 1190000, badge: "PRO", sizes: ["5"], rating: 4.9, stock: 9, image: "⚽", tone: "#dcfce7", popularity: 94 },
+      { id: 10, name: "Nike Academy Team mashg'ulot to'pi", category: "To'plar", brand: "Nike", price: 490000, oldPrice: 560000, badge: "-13%", sizes: ["5"], rating: 4.7, stock: 16, image: "⚽", tone: "#e0f2fe", popularity: 91 },
+      { id: 11, name: "Puma Orbita 6 MS to'pi", category: "To'plar", brand: "Puma", price: 390000, badge: "HIT", sizes: ["5"], rating: 4.6, stock: 13, image: "⚽", tone: "#fef3c7", popularity: 87 },
+      { id: 12, name: "Predator Pro darvozabon qo'lqopi", category: "Darvozabon", brand: "Adidas", price: 980000, badge: "PRO", sizes: ["8", "9", "10", "11"], rating: 4.9, stock: 7, image: "🧤", tone: "#fee2e2", popularity: 92 },
+      { id: 13, name: "Future Match NC qo'lqoplari", category: "Darvozabon", brand: "Puma", price: 450000, oldPrice: 520000, badge: "-13%", sizes: ["8", "9", "10", "11"], rating: 4.5, stock: 11, image: "🧤", tone: "#fce7f3", popularity: 81 },
+      { id: 14, name: "Nike Mercurial Lite shitlari", category: "Aksessuarlar", brand: "Nike", price: 260000, badge: "HIT", sizes: ["S", "M", "L"], rating: 4.6, stock: 22, image: "🛡️", tone: "#ede9fe", popularity: 84 },
+      { id: 15, name: "Adidas Milano 23 getralari", category: "Aksessuarlar", brand: "Adidas", price: 145000, sizes: ["S", "M", "L", "XL"], rating: 4.4, stock: 25, image: "🧦", tone: "#f1f5f9", popularity: 78 },
+      { id: 16, name: "Puma teamGOAL 23 futbol sumkasi", category: "Aksessuarlar", brand: "Puma", price: 430000, oldPrice: 490000, badge: "-12%", sizes: ["One size"], rating: 4.7, stock: 9, image: "🎒", tone: "#ffedd5", popularity: 83 }
+    ];
+
+    const money = new Intl.NumberFormat("uz-UZ");
+    const formatPrice = value => money.format(value) + " so'm";
+    const storageKey = "pitchline-fc-cart-v1";
+    let activeCategory = "all";
+    let cart = readCart();
+    const productGrid = document.getElementById("productGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const toastRegion = document.getElementById("toastRegion");
+
+    function readCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (!Array.isArray(saved)) return [];
+        return saved.filter(item => {
+          const product = products.find(entry => entry.id === item.id);
+          return product && product.sizes.includes(item.size) && Number.isInteger(item.quantity) && item.quantity > 0;
+        }).map(item => ({ id: item.id, size: item.size, quantity: Math.min(item.quantity, 99) }));
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(cart));
+      } catch {
+        showToast("Savatni qurilmada saqlab bo'lmadi.", "error");
+      }
+    }
+
+    function showToast(message, type) {
+      const toast = document.createElement("div");
+      toast.className = "toast " + (type || "success");
+      toast.textContent = message;
+      toastRegion.appendChild(toast);
+      window.setTimeout(() => toast.remove(), 3400);
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLocaleLowerCase("uz");
+      const saleOnly = document.getElementById("saleOnly").checked;
+      const sortBy = document.getElementById("sortSelect").value;
+      let visible = products.filter(product => {
+        const matchesCategory = activeCategory === "all" || product.category === activeCategory;
+        const searchable = [product.name, product.brand, product.category].join(" ").toLocaleLowerCase("uz");
+        return matchesCategory && searchable.includes(query) && (!saleOnly || Boolean(product.oldPrice));
+      });
+      if (sortBy === "price-asc") visible.sort((a, b) => a.price - b.price);
+      else if (sortBy === "price-desc") visible.sort((a, b) => b.price - a.price);
+      else visible.sort((a, b) => b.popularity - a.popularity);
+
+      document.getElementById("resultCount").textContent = visible.length + " ta mahsulot";
+      if (!visible.length) {
+        productGrid.innerHTML = '<div class="empty-results"><strong>Mahsulot topilmadi</strong><p>Qidiruv so\'zini yoki filtrlarni o\'zgartirib ko\'ring.</p></div>';
+        return;
+      }
+      productGrid.innerHTML = visible.map(product => `
+        <article class="product-card">
+          <div class="product-art" style="--art-bg:${product.tone}">
+            ${product.badge ? `<span class="badge ${product.oldPrice ? "sale" : ""}">${product.badge}</span>` : ""}
+            <span class="rating">★ ${product.rating.toFixed(1)}</span>
+            <span class="product-emoji" role="img" aria-label="${product.category}">${product.image}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">${product.brand} · ${product.category}</div>
+            <h3 class="product-name">${product.name}</h3>
+            <div class="product-bottom"><span class="price">${formatPrice(product.price)}</span>${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}</div>
+            <label class="sr-only" for="size-${product.id}">O'lcham tanlang: ${product.name}</label>
+            <select class="size-select" id="size-${product.id}" aria-label="${product.name} o'lchamini tanlang">${product.sizes.map((size, index) => `<option value="${size}" ${index === 0 ? "selected" : ""}>O'lcham: ${size}</option>`).join("")}</select>
+            <button class="button product-add" type="button" data-add="${product.id}">Savatga qo'shish</button>
+            <div class="stock-note">${product.stock} dona mavjud</div>
+          </div>
+        </article>`).join("");
+    }
+
+    function cartTotals() {
+      const subtotal = cart.reduce((total, item) => {
+        const product = products.find(entry => entry.id === item.id);
+        return total + (product ? product.price * item.quantity : 0);
+      }, 0);
+      const shipping = subtotal === 0 || subtotal >= 1000000 ? 0 : 30000;
+      return { subtotal, shipping, total: subtotal + shipping };
+    }
+
+    function renderCart() {
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("drawerCount").textContent = count ? `(${count})` : "";
+      const itemsNode = document.getElementById("cartItems");
+      const summaryNode = document.getElementById("cartSummary");
+      if (!cart.length) {
+        itemsNode.innerHTML = '<div class="cart-empty"><span style="font-size:38px">🛒</span><strong>Savatingiz hozircha bo\'sh</strong><span>Mahsulot tanlab, xaridni boshlang.</span></div>';
+        summaryNode.innerHTML = '<a class="button button-dark" href="#catalog" id="continueShopping">Mahsulotlarni ko\'rish</a>';
+        document.getElementById("continueShopping").addEventListener("click", closeCart);
+        return;
+      }
+      itemsNode.innerHTML = cart.map(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return `<div class="cart-row">
+          <div class="cart-thumb" style="background:${product.tone}">${product.image}</div>
+          <div><div class="cart-product-name">${product.name}</div><div class="cart-meta">O'lcham: ${item.size} · ${formatPrice(product.price)}</div>
+            <div class="quantity"><button type="button" data-quantity="-1" data-id="${item.id}" data-size="${item.size}" aria-label="Kamaytirish">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" data-id="${item.id}" data-size="${item.size}" aria-label="Oshirish">+</button></div>
+          </div>
+          <div><div class="cart-line-price">${formatPrice(product.price * item.quantity)}</div><button class="remove-button" type="button" data-remove="${item.id}" data-size="${item.size}">O'chirish</button></div>
+        </div>`;
+      }).join("");
+      const totals = cartTotals();
+      const toFree = Math.max(0, 1000000 - totals.subtotal);
+      summaryNode.innerHTML = `<div class="shipping-hint">${totals.shipping === 0 ? "Buyurtmangiz bepul yetkazib beriladi!" : `${formatPrice(toFree)} ko'proq xarid qiling — yetkazib berish bepul.`}</div>
+        <div class="summary-line"><span>Oraliq summa</span><strong>${formatPrice(totals.subtotal)}</strong></div>
+        <div class="summary-line"><span>Yetkazib berish</span><strong>${totals.shipping ? formatPrice(totals.shipping) : "BEPUL"}</strong></div>
+        <div class="summary-line total"><span>Jami</span><strong>${formatPrice(totals.total)}</strong></div>
+        <button class="button" id="startCheckout" type="button">Buyurtma berish</button>`;
+      document.getElementById("startCheckout").addEventListener("click", openCheckout);
+    }
+
+    function addToCart(id, size, button) {
+      const product = products.find(entry => entry.id === id);
+      if (!product || !product.sizes.includes(size)) return;
+      const existing = cart.find(item => item.id === id && item.size === size);
+      if (existing) {
+        if (existing.quantity >= product.stock) {
+          showToast("Omborda bundan ortiq mahsulot qolmagan.", "error");
+          return;
+        }
+        existing.quantity += 1;
+      } else {
+        cart.push({ id, size, quantity: 1 });
+      }
+      saveCart();
+      renderCart();
+      button.textContent = "✓ Savatga qo'shildi";
+      button.classList.add("button-dark");
+      window.setTimeout(() => {
+        button.textContent = "Savatga qo'shish";
+        button.classList.remove("button-dark");
+      }, 1100);
+      showToast(product.name + " savatga qo'shildi");
+    }
+
+    function changeQuantity(id, size, delta) {
+      const item = cart.find(entry => entry.id === id && entry.size === size);
+      const product = products.find(entry => entry.id === id);
+      if (!item || !product) return;
+      if (delta > 0 && item.quantity >= product.stock) {
+        showToast("Omborda bundan ortiq mahsulot qolmagan.", "error");
+        return;
+      }
+      item.quantity += delta;
+      if (item.quantity <= 0) cart = cart.filter(entry => entry !== item);
+      saveCart();
+      renderCart();
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      cartOverlay.classList.add("open");
+      cartDrawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeCart").focus();
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      cartOverlay.classList.remove("open");
+      cartDrawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function openModal(modal) {
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      const focusable = modal.querySelector("input, button, select, textarea");
+      if (focusable) focusable.focus();
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("open");
+      if (!document.querySelector(".modal-wrap.open") && !cartDrawer.classList.contains("open")) document.body.style.overflow = "";
+    }
+
+    function openCheckout() {
+      closeCart();
+      if (!cart.length) {
+        showToast("Buyurtma berish uchun avval savatga mahsulot qo'shing.", "error");
+        return;
+      }
+      document.getElementById("checkoutContent").innerHTML = `<p>Ma'lumotlaringizni kiriting — buyurtmangizni tezda tayyorlaymiz.</p>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="field full"><label for="customerName">Ism-sharif</label><input id="customerName" name="name" autocomplete="name" required minlength="3" placeholder="Masalan, Ali Valiyev"></div>
+            <div class="field"><label for="customerPhone">Telefon raqam</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+998 90 123-45-67" pattern="^\\+?998(?:\\s|\\(|\\)|-)*\\d{2}(?:\\s|\\(|\\)|-)*\\d{3}(?:\\s|-)*\\d{2}(?:\\s|-)*\\d{2}$"></div>
+            <div class="field"><label for="customerEmail">Email</label><input id="customerEmail" name="email" type="email" autocomplete="email" required placeholder="siz@example.com"></div>
+            <div class="field full"><label for="customerAddress">Yetkazib berish manzili</label><input id="customerAddress" name="address" autocomplete="street-address" required minlength="8" placeholder="Shahar, ko'cha, uy raqami"></div>
+            <div class="field full"><label for="deliveryMethod">Yetkazib berish usuli</label><select id="deliveryMethod" name="delivery" required><option value="courier">Kuryer orqali</option><option value="pickup">Do'kondan olib ketaman</option></select></div>
+          </div>
+          <p class="form-error" id="checkoutError" role="alert"></p>
+          <button class="button form-submit" type="submit">Buyurtmani tasdiqlash · ${formatPrice(cartTotals().total)}</button>
+        </form>`;
+      openModal(checkoutModal);
+    }
+
+    document.getElementById("categoryNav").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link === button));
+      renderProducts();
+      document.getElementById("categoryNav").classList.remove("mobile-open");
+      document.querySelector(".mobile-menu").setAttribute("aria-expanded", "false");
+    });
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("sortSelect").addEventListener("change", renderProducts);
+    document.getElementById("saleOnly").addEventListener("change", renderProducts);
+    document.getElementById("focusSearch").addEventListener("click", () => {
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      window.setTimeout(() => document.getElementById("searchInput").focus(), 250);
+    });
+    document.querySelector(".mobile-menu").addEventListener("click", event => {
+      const nav = document.getElementById("categoryNav");
+      const isOpen = nav.classList.toggle("mobile-open");
+      event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+    });
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const card = button.closest(".product-card");
+      const product = products.find(entry => entry.id === Number(button.dataset.add));
+      const size = card.querySelector(".size-select").value;
+      const existing = cart.find(item => item.id === product.id && item.size === size);
+      if (!existing && cart.length >= 50) {
+        showToast("Savatga boshqa mahsulot qo'shib bo'lmaydi.", "error");
+        return;
+      }
+      addToCart(product.id, size, button);
+    });
+    document.getElementById("cartItems").addEventListener("click", event => {
+      const quantityButton = event.target.closest("[data-quantity]");
+      const removeButton = event.target.closest("[data-remove]");
+      if (quantityButton) changeQuantity(Number(quantityButton.dataset.id), quantityButton.dataset.size, Number(quantityButton.dataset.quantity));
+      if (removeButton) {
+        cart = cart.filter(item => !(item.id === Number(removeButton.dataset.remove) && item.size === removeButton.dataset.size));
+        saveCart();
+        renderCart();
+        showToast("Mahsulot savatdan olib tashlandi.");
+      }
+    });
+    document.getElementById("openCart").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeCart();
+        document.querySelectorAll(".modal-wrap.open").forEach(closeModal);
+      }
+    });
+    document.querySelectorAll("[data-close-modal]").forEach(button => button.addEventListener("click", () => closeModal(button.closest(".modal-wrap"))));
+    document.querySelectorAll(".modal-wrap").forEach(modal => modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal(modal);
+    }));
+
+    document.getElementById("checkoutModal").addEventListener("submit", event => {
+      if (event.target.id !== "checkoutForm") return;
+      event.preventDefault();
+      const form = event.target;
+      if (!form.reportValidity()) return;
+      if (!cart.length) {
+        document.getElementById("checkoutError").textContent = "Savatingiz bo'sh. Buyurtma berish uchun mahsulot tanlang.";
+        document.getElementById("checkoutError").classList.add("show");
+        return;
+      }
+      const orderNumber = "#ORD-" + Date.now().toString().slice(-8);
+      const customer = form.elements.name.value.trim();
+      document.getElementById("checkoutContent").innerHTML = `<div class="success-panel"><div class="success-icon">✅</div><h2>Buyurtma qabul qilindi!</h2><p>${customer}, rahmat. Buyurtma raqamingiz <strong>${orderNumber}</strong>.<br>Operatorimiz tez orada siz bilan bog'lanadi.</p><button class="button" id="finishOrder" type="button">Xaridni davom ettirish</button></div>`;
+      cart = [];
+      saveCart();
+      renderCart();
+      document.getElementById("finishOrder").addEventListener("click", () => closeModal(checkoutModal));
+      showToast("Buyurtmangiz muvaffaqiyatli rasmiylashtirildi.");
+    });
+
+    document.getElementById("newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = document.getElementById("newsletterEmail");
+      if (!input.reportValidity()) return;
+      showToast("Obuna muvaffaqiyatli! Yangiliklarimizni kuting.");
+      event.currentTarget.reset();
+    });
+    document.getElementById("openContact").addEventListener("click", () => openModal(document.getElementById("contactModal")));
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      event.currentTarget.reset();
+      closeModal(document.getElementById("contactModal"));
+      showToast("Xabaringiz yuborildi. Tez orada siz bilan bog'lanamiz.");
+    });
+    document.querySelectorAll("[data-info]").forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      document.getElementById("infoText").textContent = link.dataset.info;
+      openModal(document.getElementById("infoModal"));
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
